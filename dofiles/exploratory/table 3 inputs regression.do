@@ -55,6 +55,7 @@ label define eag_lbl ///
 label values eag eag_lbl
 label variable eag "EAG state"
 
+keep if eag==1
 
 *------------------------------------------------------------*
 * POSTNATAL CHECK WITHIN 24 HOURS

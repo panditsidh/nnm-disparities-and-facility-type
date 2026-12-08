@@ -15,6 +15,26 @@ keep if inlist(round,4,5)
 keep if rural==1
 // keep if up_bihar==1
 
+
+gen eag = inlist(state, ///
+    104, /// Uttarakhand
+    107, /// Rajasthan
+    108, /// Uttar Pradesh
+    109, /// Bihar
+    119, /// Jharkhand
+    120, /// Odisha
+    121, /// Chhattisgarh
+    122)   // Madhya Pradesh
+
+label define eag_lbl ///
+    0 "Non-EAG" ///
+    1 "EAG"
+
+label values eag eag_lbl
+label variable eag "EAG state"
+
+// keep if eag==1
+
 replace v024 = state
 
 keep if public==1 | private==1
@@ -92,7 +112,7 @@ label define group_lbl ///
     1 "Adivasi" ///
     2 "Dalit" ///
     3 "OBC" ///
-    4 "Forward Hindu" ///
+    4 "General Hindu" ///
     5 "Muslim" ///
     6 "Christian, Sikh, Jain", replace
 
@@ -116,7 +136,7 @@ label define order_lbl ///
     2 "Muslim" ///
     3 "OBC" ///
     4 "Adivasi" ///
-    5 "Forward Hindu", replace
+    5 "General Hindu", replace
 
 label values order order_lbl
 
@@ -147,7 +167,7 @@ twoway ///
         2 "Muslim" ///
         3 "OBC" ///
         4 "Adivasi" ///
-        5 "Forward Hindu", ///
+        5 "General Hindu", ///
         nogrid) ///
     xtitle("") ///
     ytitle("Neonatal deaths per 1,000 births") ///

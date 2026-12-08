@@ -181,6 +181,9 @@ gen EAG = focus
 gen nonEAG = !focus
 
 
+
+
+
 ************************************ Social Groups ************************************
 
 *------------------------------------------------------------
@@ -365,6 +368,26 @@ gen bmi_projected = .
 
 
 rename state_nfhs5 state
+
+
+gen eag = inlist(state, ///
+    104, /// Uttarakhand
+    107, /// Rajasthan
+    108, /// Uttar Pradesh
+    109, /// Bihar
+    119, /// Jharkhand
+    120, /// Odisha
+    121, /// Chhattisgarh
+    122)   // Madhya Pradesh
+
+label define eag_lbl ///
+    0 "Non-EAG" ///
+    1 "EAG"
+
+label values eag eag_lbl
+label variable eag "EAG state"
+
+
 levelsof state
 foreach i of numlist `r(levels)' {
 reg bmi momagesurvey [aweight = v005] if state== `i'& v025==1 & v213==0
@@ -739,6 +762,26 @@ svyset psu [pw=v005], strata(strata) vce(linearized) singleunit(centered)
 
 
 
+
+gen pnc_2days = 0 if m70==0
+
+* Within first 24 hours
+replace pnc_2days = 1 if inrange(m71,100,123)
+
+* Day 1 or day 2
+replace pnc_2days = 1 if inlist(m71,201,202)
+
+replace pnc_2days = . if m70==8 | m71==998
+
+label variable pnc_2days "Postnatal check within 2 days"
+
+gen pnc_24h = 0 if m70==0
+
+replace pnc_24h = 1 if inrange(m71,100,123)
+
+replace pnc_24h = . if m70==8 | m71==998
+
+label variable pnc_24h "Postnatal check within 24 hours"
 
 
 save "$dataset", replace

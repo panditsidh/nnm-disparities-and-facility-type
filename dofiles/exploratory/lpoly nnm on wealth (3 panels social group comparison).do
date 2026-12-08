@@ -21,7 +21,7 @@ use "$dataset", clear
 keep if inlist(round,4,5)
 keep if rural==1
 keep if up_bihar==1
-keep if private==1
+keep if public==1
 keep if inlist(group,1,2,3,4,5)
 
 drop if missing(nnm)
@@ -103,11 +103,12 @@ twoway ///
 *------------------------------------------------------------*
 
 graph combine ///
-    g_dalit ///
+    g_adivasi ///
+	g_dalit ///
     g_obc ///
     g_muslim, ///
-    cols(3) ///
+    cols(4) ///
     ycommon ///
     xcommon ///
-    title("Private-facility neonatal mortality across household wealth") ///
+    title("Public-facility neonatal mortality across household wealth") ///
     subtitle("Rural Uttar Pradesh and Bihar")

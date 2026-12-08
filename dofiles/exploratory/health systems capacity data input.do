@@ -1,16 +1,74 @@
 /********************************************************************
-NATIONAL HEALTH PROFILE 2019
+NATIONAL HEALTH PROFILE / RURAL HEALTH STATISTICS
 STATE-LEVEL HEALTH SYSTEM DATA
 
 Tables:
-    5.1
-    5.6
-    6.2.1
-    6.2.2
+    NHP 2019 Table 5.1
+    NHP 2019 Table 5.3
+    NHP 2019 Table 5.6
+    NHP 2019 Table 6.2.1
+    NHP 2019 Table 6.2.2
+    RHS 2018-19 Table 2
 ********************************************************************/
 
 clear all
 set more off
+
+
+/********************************************************************
+RHS 2018-19 TABLE 2
+ESTIMATED MID-YEAR POPULATION 2019
+AS OF 1 JULY 2019
+********************************************************************/
+
+clear
+
+input str30 state ///
+    rural_population2019 ///
+    urban_population2019 ///
+    total_population2019 ///
+    rural_pct2019
+
+"Andhra Pradesh"        34380000 17935000  52315000 65.7
+"Arunachal Pradesh"      1133000   374000   1507000 75.2
+"Assam"                 29208000  5202000  34410000 84.9
+"Bihar"                105717000 14397000 120114000 88.0
+"Chhattisgarh"          21366000  7486000  28852000 74.1
+"Goa"                     435000  1108000   1543000 28.2
+"Gujarat"               36235000 32010000  68245000 53.1
+"Haryana"               17304000 11503000  28807000 60.1
+"Himachal Pradesh"       6567000   748000   7315000 89.8
+"Jammu & Kashmir"        9530000  4001000  13531000 70.4
+"Jharkhand"             27982000  9599000  37581000 74.5
+"Karnataka"             37833000 28140000  65973000 57.3
+"Kerala"                11511000 23675000  35186000 32.7
+"Madhya Pradesh"        58995000 23618000  82613000 71.4
+"Maharashtra"           64293000 58240000 122533000 52.5
+"Manipur"                2132000   979000   3111000 68.5
+"Meghalaya"              2569000   663000   3232000 79.5
+"Mizoram"                 547000   648000   1195000 45.8
+"Nagaland"               1281000   874000   2155000 59.4
+"Odisha"                35776000  7956000  43732000 81.8
+"Punjab"                17814000 12125000  29939000 59.5
+"Rajasthan"             57353000 20248000  77601000 73.9
+"Sikkim"                  389000   276000    665000 58.5
+"Tamil Nadu"            36348000 39465000  75813000 47.9
+"Telangana"             20535000 16748000  37283000 55.1
+"Tripura"                2595000  1407000   4002000 64.8
+"Uttarakhand"            7362000  3822000  11184000 65.8
+"Uttar Pradesh"        172867000 53100000 225967000 76.5
+"West Bengal"           62862000 34247000  97109000 64.7
+"Andaman & Nicobar"       230000   168000    398000 57.8
+"Chandigarh"                6000  1178000   1184000  0.5
+"Dadra & Nagar Haveli"    197000   359000    556000 35.4
+"Daman & Diu"              34000   389000    423000  8.0
+"Delhi"                   172000 19768000  19940000  0.9
+"Lakshadweep"               4000    64000     68000  5.9
+"Puducherry"              459000  1056000   1515000 30.3
+end
+
+tempfile population
+save `population'
 
 
 /********************************************************************
@@ -54,6 +112,57 @@ end
 
 tempfile doctors
 save `doctors'
+
+
+/********************************************************************
+TABLE 5.3
+GOVERNMENT ALLOPATHIC DOCTORS
+********************************************************************/
+
+clear
+
+input str30 state govt_allopathic_doctors
+
+"Andhra Pradesh"        5114
+"Arunachal Pradesh"      549
+"Assam"                 6082
+"Bihar"                 2792
+"Chhattisgarh"          1626
+"Goa"                    644
+"Gujarat"               5475
+"Haryana"               2618
+"Himachal Pradesh"      1517
+"Jammu & Kashmir"       4058
+"Jharkhand"             1793
+"Karnataka"             5046
+"Kerala"                5239
+"Madhya Pradesh"        4588
+"Maharashtra"           6981
+"Manipur"               1099
+"Meghalaya"              585
+"Mizoram"                437
+"Nagaland"               332
+"Odisha"                4300
+"Punjab"                3331
+"Rajasthan"             7227
+"Sikkim"                 268
+"Tamil Nadu"            7233
+"Telangana"             4123
+"Tripura"               1256
+"Uttar Pradesh"        10754
+"Uttarakhand"           1344
+"West Bengal"           8829
+"Andaman & Nicobar"       72
+"Chandigarh"            1438
+"Dadra & Nagar Haveli"    98
+"Daman & Diu"             59
+"Delhi"                 9121
+"Lakshadweep"             29
+"Puducherry"             700
+end
+
+tempfile govt_doctors
+save `govt_doctors'
 
 
 /********************************************************************
@@ -239,7 +348,107 @@ drop _merge
 merge 1:1 state using `doctors'
 drop _merge
 
+merge 1:1 state using `govt_doctors'
+drop _merge
+
+merge 1:1 state using `population'
+drop _merge
+
 sort state
+
+
+/********************************************************************
+HEALTH SYSTEM CAPACITY MEASURES
+********************************************************************/
+
+* Statewide stock of registered allopathic doctors
+gen registered_doctors_per100k = ///
+    registered_doctors_total2018 / total_population2019 * 100000
+
+
+* Government allopathic doctors
+gen govt_doctors_per100k = ///
+    govt_allopathic_doctors / total_population2019 * 100000
+
+
+* Rural government doctors at PHCs
+gen doctors_phc_per100k_rural = ///
+    doctors_phc / rural_population2019 * 100000
+
+
+* Rural government specialists at CHCs
+gen specialists_chc_per100k_rural = ///
+    specialists_chc / rural_population2019 * 100000
+
+
+* Rural PHCs
+gen phcs_per100k_rural = ///
+    phcs / rural_population2019 * 100000
+
+
+* Rural CHCs
+gen chcs_per100k_rural = ///
+    chcs / rural_population2019 * 100000
+
+
+* Rural government hospital beds
+gen rural_gov_beds_per100k = ///
+    rural_gov_beds / rural_population2019 * 100000
+
+
+* Staffing conditional on existing facilities
+gen doctors_per_phc = ///
+    doctors_phc / phcs if phcs > 0
+
+gen specialists_per_chc = ///
+    specialists_chc / chcs if chcs > 0
+
+
+/********************************************************************
+IDENTIFY STATES VS UNION TERRITORIES
+********************************************************************/
+
+gen byte state_only = !inlist(state, ///
+    "Andaman & Nicobar", ///
+    "Chandigarh", ///
+    "Dadra & Nagar Haveli", ///
+    "Daman & Diu", ///
+    "Delhi", ///
+    "Lakshadweep", ///
+    "Puducherry")
+
+
+/********************************************************************
+LOW-CAPACITY INDICATORS
+BELOW MEDIAN AMONG STATES
+********************************************************************/
+
+summ govt_doctors_per100k if state_only==1, detail
+scalar median_govt_doctors = r(p50)
+
+gen byte low_govt_doctors = ///
+    govt_doctors_per100k < median_govt_doctors ///
+    if state_only==1 & !missing(govt_doctors_per100k)
+
+
+
+summ rural_gov_beds_per100k if state_only==1, detail
+scalar median_rural_beds = r(p50)
+
+
+gen byte low_rural_gov_beds = ///
+    rural_gov_beds_per100k < median_rural_beds ///
+    if state_only==1 & !missing(rural_gov_beds_per100k)
+
+/********************************************************************
+DISPLAY THRESHOLDS
+********************************************************************/
+
+display "Median government doctors per 100k = " median_govt_doctors
+display "Median rural government beds per 100k = " median_rural_beds
+
+tab low_govt_doctors if state_only==1
+tab low_rural_gov_beds if state_only==1
 
 
 /********************************************************************
