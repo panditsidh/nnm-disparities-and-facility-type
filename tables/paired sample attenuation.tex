@@ -1,0 +1,50 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{8}{c}}
+\toprule
+            &\multicolumn{2}{c}{\shortstack{Postnatal check\\within 24 hours}}&\multicolumn{2}{c}{Skin-to-skin}           &\multicolumn{2}{c}{\shortstack{Early initiation\\of breastfeeding}}&\multicolumn{2}{c}{Prolonged labor}        \\\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+            &\multicolumn{1}{c}{Baseline}&\multicolumn{1}{c}{+ PNC}&\multicolumn{1}{c}{Baseline}&\multicolumn{1}{c}{+ Skin}&\multicolumn{1}{c}{Baseline}&\multicolumn{1}{c}{+ EIBF}&\multicolumn{1}{c}{Baseline}&\multicolumn{1}{c}{+ Labor}\\
+\midrule
+Private     &        -6.0         &        -5.8         &        -3.9         &       -14.5\sym{**} &        -3.1         &        -3.2         &        -6.4         &        -6.4         \\
+            &       (4.3)         &       (4.3)         &       (6.5)         &       (6.6)         &       (4.6)         &       (4.7)         &       (4.3)         &       (4.3)         \\
+\addlinespace
+\textit{Wealth}&                     &                     &                     &                     &                     &                     &                     &                     \\
+\addlinespace
+Private $\times$ poorest quintile&        28.5\sym{***}&        28.5\sym{***}&        28.2\sym{***}&        27.4\sym{***}&        10.5\sym{*}  &        10.5\sym{*}  &        27.5\sym{***}&        27.2\sym{***}\\
+            &       (5.7)         &       (5.7)         &       (8.4)         &       (8.3)         &       (5.4)         &       (5.4)         &       (5.7)         &       (5.7)         \\
+\addlinespace
+Private $\times$ quintile 2&        25.7\sym{***}&        25.7\sym{***}&        15.4\sym{**} &        14.6\sym{**} &         4.9         &         4.9         &        25.5\sym{***}&        25.3\sym{***}\\
+            &       (5.2)         &       (5.2)         &       (7.3)         &       (7.2)         &       (4.8)         &       (4.8)         &       (5.2)         &       (5.2)         \\
+\addlinespace
+Private $\times$ quintile 3&         5.2         &         5.2         &        -0.6         &        -0.3         &         1.0         &         1.0         &         6.0         &         5.9         \\
+            &       (4.6)         &       (4.6)         &       (7.1)         &       (7.0)         &       (4.8)         &       (4.8)         &       (4.6)         &       (4.6)         \\
+\addlinespace
+Private $\times$ quintile 4&         8.5\sym{*}  &         8.4\sym{*}  &        -1.8         &        -3.2         &         2.1         &         2.1         &         8.2\sym{*}  &         8.1\sym{*}  \\
+            &       (4.6)         &       (4.7)         &       (6.8)         &       (6.7)         &       (4.8)         &       (4.8)         &       (4.7)         &       (4.7)         \\
+\addlinespace
+\textit{Social group}&                     &                     &                     &                     &                     &                     &                     &                     \\
+\addlinespace
+Private $\times$ Dalit&        15.4\sym{***}&        15.2\sym{***}&        23.9\sym{***}&        24.4\sym{***}&         9.0\sym{*}  &         9.0\sym{*}  &        17.6\sym{***}&        17.5\sym{***}\\
+            &       (5.6)         &       (5.6)         &       (8.3)         &       (8.2)         &       (5.1)         &       (5.1)         &       (5.6)         &       (5.6)         \\
+\addlinespace
+Private $\times$ Muslim&         1.4         &         1.1         &        15.1         &        16.6\sym{*}  &         9.2         &         9.2         &         3.0         &         2.9         \\
+            &       (6.6)         &       (6.6)         &       (9.2)         &       (9.1)         &       (5.6)         &       (5.6)         &       (6.6)         &       (6.6)         \\
+\addlinespace
+Private $\times$ OBC&         2.8         &         2.7         &         1.4         &         2.3         &         2.5         &         2.5         &         3.1         &         3.1         \\
+            &       (4.2)         &       (4.2)         &       (6.2)         &       (6.2)         &       (3.9)         &       (3.9)         &       (4.2)         &       (4.2)         \\
+\addlinespace
+Private $\times$ Adivasi&         8.2         &         8.5         &         4.3         &         8.0         &         7.1         &         7.1         &         6.8         &         6.7         \\
+            &       (8.3)         &       (8.3)         &      (12.5)         &      (12.6)         &       (8.1)         &       (8.1)         &       (8.1)         &       (8.2)         \\
+\midrule
+Candidate variable included&          No         &         Yes         &          No         &         Yes         &          No         &         Yes         &          No         &         Yes         \\
+Observations&     115,835         &     115,835         &      80,880         &      80,880         &     154,388         &     154,388         &     119,981         &     119,981         \\
+\bottomrule
+\multicolumn{9}{l}{\footnotesize Within each pair of columns, the baseline and augmented models use exactly the same estimation sample.}\\
+\multicolumn{9}{l}{\footnotesize All models include wealth-quintile and social-group main effects, maternal and birth controls, NFHS round fixed effects, and PSU fixed effects.}\\
+\multicolumn{9}{l}{\footnotesize Public facility birth, wealth quintile 5, and General Hindu are the omitted categories.}\\
+\multicolumn{9}{l}{\footnotesize Maternal and birth controls include prior neonatal death, projected maternal prepregnancy underweight, child sex, maternal age under 20, multiple birth, birth order, and maternal illiteracy.}\\
+\multicolumn{9}{l}{\footnotesize Candidate variables are added separately and should be interpreted as descriptive adjustments rather than causal mediators.}\\
+\multicolumn{9}{l}{\footnotesize Standard errors clustered by PSU appear in parentheses.}\\
+\multicolumn{9}{l}{\footnotesize $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}\\
+\end{tabular}
+}
