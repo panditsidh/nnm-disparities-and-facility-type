@@ -1,4 +1,4 @@
-```latex
+
 \documentclass[12pt]{article}
 
 %===========================================================
@@ -27,7 +27,7 @@
 \restylefloat{table}
 
 
-%===========================================================
+%======================================wo=====================
 % DOCUMENT
 %===========================================================
 
@@ -43,7 +43,7 @@
 
     \includegraphics[
         width=\textwidth
-    ]{figures/figure1 overall nnm UP Bihar other states NFHS4,5.png}
+    ]{figures/figure 1 nnm by wealth.pdf}
 
     \caption{
         : Disparities in neonatal mortality for all rural births
@@ -78,7 +78,7 @@
 
     \includegraphics[
         width=\textwidth
-    ]{figures/figure2 nnm public private UP Bihar NFHS4,5.png}
+    ]{figures/figure 2 nnm gaps by social group.pdf}
 
     \caption{
         : Disparities in neonatal mortality are larger among private
@@ -129,7 +129,7 @@
 
         \begin{adjustbox}{max width=\linewidth}
             \scriptsize
-            \input{tables/table1 private public differences UP Bihar and other states NFHS4,5.tex}
+            \input{tables/table 2 main regression.tex}
         \end{adjustbox}
 
         \vspace{0.5em}
@@ -199,7 +199,7 @@
 
         \begin{adjustbox}{max width=\textwidth}
             \scriptsize
-            \input{tables/table2 group private interactions UP Bihar and other states NFHS4,5.tex}
+            \input{tables/table 3 delivery and newborn inputs.tex}
         \end{adjustbox}
 
         \vspace{0.5em}
@@ -243,70 +243,70 @@
 \clearpage
 
 
-%=====================================================================
-% TABLE 3
-%=====================================================================
+% %=====================================================================
+% % TABLE 3
+% %=====================================================================
 
-\begin{landscape}
+% \begin{landscape}
 
-\renewcommand{\arraystretch}{0.9}
-\setlength{\tabcolsep}{10pt}
+% \renewcommand{\arraystretch}{0.9}
+% \setlength{\tabcolsep}{10pt}
 
-\begin{table}[H]
-    \centering
+% \begin{table}[H]
+%     \centering
 
-    \caption{
-        : Private facility birth is associated with differences in newborn
-        care practices and circumstances surrounding delivery
-    }
-    \label{tab:newborn_care}
+%     \caption{
+%         : Private facility birth is associated with differences in newborn
+%         care practices and circumstances surrounding delivery
+%     }
+%     \label{tab:newborn_care}
 
-    \vspace{0.4em}
+%     \vspace{0.4em}
 
-    \begin{threeparttable}
+%     \begin{threeparttable}
 
-        \begin{adjustbox}{max width=\textwidth}
-            \scriptsize
-            \input{tables/table3 newborn care and delivery.tex}
-        \end{adjustbox}
+%         \begin{adjustbox}{max width=\textwidth}
+%             \scriptsize
+%             \input{tables/table3 newborn care and delivery.tex}
+%         \end{adjustbox}
 
-        \vspace{0.5em}
+%         \vspace{0.5em}
 
-        \begin{minipage}{0.92\textwidth}
-            \scriptsize
-            \textit{Notes:}
-            Columns report regressions for postnatal care within 24 hours,
-            skin-to-skin contact, initiation of breastfeeding within one
-            hour, prolonged labor, and Cesarean delivery.
+%         \begin{minipage}{0.92\textwidth}
+%             \scriptsize
+%             \textit{Notes:}
+%             Columns report regressions for postnatal care within 24 hours,
+%             skin-to-skin contact, initiation of breastfeeding within one
+%             hour, prolonged labor, and Cesarean delivery.
 
-            Reported coefficients describe how private--public differences
-            vary by household wealth and social group. Wealth quintile 5 and
-            forward Hindu births are the omitted categories.
+%             Reported coefficients describe how private--public differences
+%             vary by household wealth and social group. Wealth quintile 5 and
+%             forward Hindu births are the omitted categories.
 
-            All specifications include household wealth and social-group main
-            effects, maternal and birth controls, interactions between the
-            maternal and birth controls and private facility birth,
-            survey-round fixed effects, and sampling-cluster fixed effects.
+%             All specifications include household wealth and social-group main
+%             effects, maternal and birth controls, interactions between the
+%             maternal and birth controls and private facility birth,
+%             survey-round fixed effects, and sampling-cluster fixed effects.
 
-            The sample consists of rural public and private facility births
-            in NFHS-4 and NFHS-5 for which the relevant outcome is observed.
-            Regressions use NFHS sampling weights and standard errors are
-            clustered at the primary sampling unit level.
+%             The sample consists of rural public and private facility births
+%             in NFHS-4 and NFHS-5 for which the relevant outcome is observed.
+%             Regressions use NFHS sampling weights and standard errors are
+%             clustered at the primary sampling unit level.
 
-            * $p<0.10$, ** $p<0.05$, *** $p<0.01$.
-        \end{minipage}
+%             * $p<0.10$, ** $p<0.05$, *** $p<0.01$.
+%         \end{minipage}
 
-    \end{threeparttable}
+%     \end{threeparttable}
 
-\end{table}
+% \end{table}
 
-\setlength{\tabcolsep}{6pt}
-\renewcommand{\arraystretch}{1}
+% \setlength{\tabcolsep}{6pt}
+% \renewcommand{\arraystretch}{1}
 
-\end{landscape}
+% \end{landscape}
 
 
-\clearpage
+% \clearpage
 
 
 %=====================================================================
@@ -381,4 +381,3 @@
 
 
 \end{document}
-```
