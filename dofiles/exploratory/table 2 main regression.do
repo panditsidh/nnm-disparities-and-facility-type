@@ -366,9 +366,9 @@ esttab m1 m2 m3 m4 m5, ///
     ) ///
     ///
     coeflabels( ///
-        _cons "Intercept: Public, Q5, Forward Hindu" ///
+        _cons "Intercept: Public x richest quintile x General Hindu" ///
         1.private "Private" ///
-        1.private#1.v190 "Private x quintile 1" ///
+        1.private#1.v190 "Private x poorest quintile" ///
         1.private#2.v190 "Private x quintile 2" ///
         1.private#3.v190 "Private x quintile 3" ///
         1.private#4.v190 "Private x quintile 4" ///
@@ -392,9 +392,8 @@ esttab m1 m2 m3 m4 m5, ///
         "(4)" ///
         "(5)" ///
     ) ///
-    ///
+    nonumbers
     collabels(none) ///
-    ///
     mgroups( ///
         "Neonatal mortality" ///
         "Early neonatal mortality" ///
@@ -480,7 +479,7 @@ esttab m1 m2 m3 m4 m5 using ///
         "(4)" ///
         "(5)" ///
     ) ///
-    ///
+    nonumbers ///
     collabels(none) ///
     ///
     mgroups( ///

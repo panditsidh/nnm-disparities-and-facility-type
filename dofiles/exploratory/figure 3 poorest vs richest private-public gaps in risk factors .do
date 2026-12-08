@@ -244,8 +244,8 @@ forvalues i = 1/6 {
             barwidth(.55)) ///
         (rcap ub lb x if outcome=="`y'"), ///
         xlabel( ///
-            1 "Poorest (Q1)" ///
-            2 "Richest (Q5)", ///
+            1 "Poorest quintile" ///
+            2 "Richest quintile", ///
             noticks ///
         ) ///
         ylabel(`ylab`i'', angle(0)) ///
@@ -253,7 +253,7 @@ forvalues i = 1/6 {
         yscale(range(`ymin' `ymax')) ///
         yline(0, lpattern(dash)) ///
         xtitle("") ///
-        ytitle("Private - public", size(medsmall)) ///
+        ytitle("Private - public", size(small)) ///
         title("`ttl'") ///
         legend(off) ///
         name(g`i', replace)
@@ -277,5 +277,5 @@ graph combine ///
 *------------------------------------------------------------*
 
 graph export ///
-    "figures/private_public_characteristics_q1_q5_panels.pdf", as(pdf) ///
+    "figures/figure 3 private_public_characteristics_q1_q5_panels.pdf", as(pdf) ///
     replace width(2400)
