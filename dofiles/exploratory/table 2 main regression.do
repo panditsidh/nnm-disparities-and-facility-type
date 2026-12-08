@@ -392,7 +392,7 @@ esttab m1 m2 m3 m4 m5, ///
         "(4)" ///
         "(5)" ///
     ) ///
-    nonumbers
+    nonumbers ///
     collabels(none) ///
     mgroups( ///
         "Neonatal mortality" ///
@@ -481,7 +481,6 @@ esttab m1 m2 m3 m4 m5 using ///
     ) ///
     nonumbers ///
     collabels(none) ///
-    ///
     mgroups( ///
     "Neonatal mortality" ///
     "\shortstack{Early neonatal\\mortality}" ///
