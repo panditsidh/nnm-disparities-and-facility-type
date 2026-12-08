@@ -2,7 +2,7 @@
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
 \begin{tabular}{l*{5}{c}}
 \toprule
-            &\multicolumn{3}{c}{Neonatal mortality}                           &\multicolumn{1}{c}{Early neonatal mortality}&\multicolumn{1}{c}{Late neonatal mortality}\\\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-6}
+            &\multicolumn{3}{c}{Neonatal mortality}                           &\multicolumn{1}{c}{\shortstack{Early neonatal\\mortality}}&\multicolumn{1}{c}{\shortstack{Late neonatal\\mortality}}\\\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-6}
             &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}&\multicolumn{1}{c}{(4)}&\multicolumn{1}{c}{(5)}\\
             &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}&\multicolumn{1}{c}{(4)}&\multicolumn{1}{c}{(5)}\\
 \midrule
@@ -46,12 +46,7 @@ Maternal and birth controls&          No         &         Yes         &        
 PSU fixed effects&          No         &          No         &         Yes         &         Yes         &         Yes         \\
 Observations&     162,514         &     162,514         &     162,006         &     162,006         &     162,006         \\
 \bottomrule
-\multicolumn{6}{l}{\footnotesize Standard errors clustered by PSU appear in parentheses.}\\
-\multicolumn{6}{l}{\footnotesize Public facility birth, wealth quintile 5, and Forward Hindu are the omitted categories.}\\
-\multicolumn{6}{l}{\footnotesize Column 1 includes only wealth, social-group, Private interactions, and NFHS round fixed effects.}\\
-\multicolumn{6}{l}{\footnotesize Columns 2--5 additionally control for prior neonatal death, projected maternal prepregnancy underweight, child sex, maternal age under 20, multiple birth, birth order, and maternal illiteracy.}\\
-\multicolumn{6}{l}{\footnotesize Columns 3--5 include PSU fixed effects.}\\
-\multicolumn{6}{l}{\footnotesize All five columns use the same estimation sample.}\\
-\multicolumn{6}{l}{\footnotesize $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}\\
+\multicolumn{6}{l}{\footnotesize Standard errors in parentheses}\\
+\multicolumn{6}{l}{\footnotesize \sym{*} \(p<0.10\), \sym{**} \(p<0.05\), \sym{***} \(p<0.01\)}\\
 \end{tabular}
 }

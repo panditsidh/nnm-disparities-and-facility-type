@@ -484,9 +484,9 @@ esttab m1 m2 m3 m4 m5 using ///
     collabels(none) ///
     ///
     mgroups( ///
-        "Neonatal mortality" ///
-        "Early neonatal mortality" ///
-        "Late neonatal mortality", ///
+    "Neonatal mortality" ///
+    "\shortstack{Early neonatal\\mortality}" ///
+    "\shortstack{Late neonatal\\mortality}", ///
         pattern(1 0 0 1 1) ///
         span ///
         prefix(\multicolumn{@span}{c}{) ///
@@ -504,16 +504,4 @@ esttab m1 m2 m3 m4 m5 using ///
             "Observations" ///
         ) ///
         fmt(0 0 %9.0fc) ///
-    ) ///
-    ///
-    nonotes ///
-    ///
-    addnotes( ///
-        "Standard errors clustered by PSU appear in parentheses." ///
-        "Public facility birth, wealth quintile 5, and Forward Hindu are the omitted categories." ///
-        "Column 1 includes only wealth, social-group, Private interactions, and NFHS round fixed effects." ///
-        "Columns 2--5 additionally control for prior neonatal death, projected maternal prepregnancy underweight, child sex, maternal age under 20, multiple birth, birth order, and maternal illiteracy." ///
-        "Columns 3--5 include PSU fixed effects." ///
-        "All five columns use the same estimation sample." ///
-        "$^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$." ///
-    )
+    ) 
