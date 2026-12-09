@@ -12,6 +12,9 @@ use "$dataset", clear
 keep if inlist(round,4,5)
 keep if rural==1
 // keep if up_bihar==0
+
+
+
 keep if public==1 | private==1
 
 drop if missing(nnm)

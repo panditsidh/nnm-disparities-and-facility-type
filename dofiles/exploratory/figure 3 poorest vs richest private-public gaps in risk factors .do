@@ -42,6 +42,8 @@ keep if rural==1
 * Facility births only
 keep if public==1 | private==1
 
+// keep if up_bihar==1
+
 * Main five social groups only
 keep if inlist(group,1,2,3,4,5)
 
@@ -278,4 +280,4 @@ graph combine ///
 
 graph export ///
     "figures/figure 3 private_public_characteristics_q1_q5_panels.pdf", as(pdf) ///
-    replace width(2400)
+    replace 

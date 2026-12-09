@@ -65,20 +65,9 @@ use "$dataset", clear
 * EAG STATES
 *------------------------------------------------------------*
 
-capture drop eag
 
-gen byte eag = inlist(state, ///
-    104, /// Uttarakhand
-    107, /// Rajasthan
-    108, /// Uttar Pradesh
-    109, /// Bihar
-    119, /// Jharkhand
-    120, /// Odisha
-    121, /// Chhattisgarh
-    122)   // Madhya Pradesh
-	
 
-local outpath "tables/table 2 main regression.tex"
+local outpath "tables/table 2 main regression up bihar.tex"
 *------------------------------------------------------------*
 * SAMPLE
 *------------------------------------------------------------*
@@ -89,7 +78,7 @@ keep if rural==1
 * Public/private facility births only
 keep if public==1 | private==1
 
-
+keep if up_bihar ==1 
 
 * Main five social groups only
 keep if inlist(group,1,2,3,4,5)

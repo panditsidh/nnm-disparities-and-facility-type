@@ -13,9 +13,8 @@ use "$dataset", clear
 
 keep if inlist(round,4,5)
 keep if rural==1
-keep if up_bihar==1
 
-
+keep if v190==5
 // gen eag = inlist(state, ///
 //     104, /// Uttarakhand
 //     107, /// Rajasthan
@@ -112,7 +111,7 @@ label define group_lbl ///
     1 "Adivasi" ///
     2 "Dalit" ///
     3 "OBC" ///
-    4 "General Hindu" ///
+    4 "High-caste Hindu" ///
     5 "Muslim" ///
     6 "Christian, Sikh, Jain", replace
 
@@ -136,7 +135,7 @@ label define order_lbl ///
     2 "Muslim" ///
     3 "OBC" ///
     4 "Adivasi" ///
-    5 "General Hindu", replace
+    5 "High-caste Hindu", replace
 
 label values order order_lbl
 
@@ -167,7 +166,7 @@ twoway ///
         2 "Muslim" ///
         3 "OBC" ///
         4 "Adivasi" ///
-        5 "General Hindu", ///
+        5 "High-caste Hindu", ///
         nogrid) ///
     xtitle("") ///
     ytitle("Neonatal deaths per 1,000 births") ///
