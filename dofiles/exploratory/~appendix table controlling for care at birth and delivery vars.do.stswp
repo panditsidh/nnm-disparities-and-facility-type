@@ -753,15 +753,7 @@ esttab ///
     ///
     nonotes ///
     ///
-    addnotes( ///
-        "Within each pair of columns, specifications (1) and (2) use exactly the same estimation sample." ///
-        "Specification (2) additionally controls for the characteristic named in the corresponding column-group heading." ///
-        "All specifications include wealth-quintile and social-group main effects, maternal and birth controls, NFHS round fixed effects, and PSU fixed effects." ///
-        "Public facility birth, wealth quintile 5, and General Hindu are the omitted categories." ///
-        "Maternal and birth controls include prior neonatal death, projected maternal prepregnancy underweight, child sex, maternal age under 20, multiple birth, birth order, and maternal illiteracy." ///
-        "Standard errors clustered by PSU appear in parentheses." ///
-        "$^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$." ///
-    )
+    
 
 
 /********************************************************************
