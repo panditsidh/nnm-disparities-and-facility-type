@@ -1,0 +1,51 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{5}{c}}
+\toprule
+            &\multicolumn{3}{c}{Neonatal mortality}                           &\multicolumn{1}{c}{\shortstack{Early neonatal\\mortality}}&\multicolumn{1}{c}{\shortstack{Late neonatal\\mortality}}\\\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-6}
+            &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}&\multicolumn{1}{c}{(4)}&\multicolumn{1}{c}{(5)}\\
+\midrule
+\textit{Baseline}&                     &                     &                     &                     &                     \\
+\addlinespace
+Intercept: Public, Q5, Forward Hindu&        26.8\sym{***}&        20.2\sym{***}&        11.1\sym{*}  &        10.7\sym{*}  &         0.3         \\
+            &       (5.5)         &       (5.7)         &       (6.6)         &       (6.1)         &       (2.0)         \\
+\addlinespace
+Private     &        -3.0         &        -2.1         &         1.9         &        -2.3         &         4.1         \\
+            &       (7.3)         &       (7.4)         &       (8.4)         &       (7.7)         &       (2.9)         \\
+\addlinespace
+\textit{Wealth}&                     &                     &                     &                     &                     \\
+\addlinespace
+Private $\times$ quintile 1&        25.6\sym{***}&        21.5\sym{***}&        23.5\sym{**} &        25.9\sym{***}&        -2.5         \\
+            &       (8.0)         &       (8.1)         &       (9.1)         &       (8.5)         &       (3.0)         \\
+\addlinespace
+Private $\times$ quintile 2&        26.4\sym{***}&        21.0\sym{***}&        21.1\sym{**} &        22.8\sym{***}&        -1.6         \\
+            &       (7.7)         &       (7.8)         &       (8.6)         &       (7.9)         &       (2.9)         \\
+\addlinespace
+Private $\times$ quintile 3&         6.5         &         3.2         &         1.4         &         3.4         &        -2.1         \\
+            &       (7.5)         &       (7.6)         &       (8.4)         &       (7.8)         &       (3.0)         \\
+\addlinespace
+Private $\times$ quintile 4&        16.5\sym{**} &        12.8         &         9.4         &        14.2\sym{*}  &        -4.8\sym{*}  \\
+            &       (7.8)         &       (7.9)         &       (8.6)         &       (8.1)         &       (2.7)         \\
+\addlinespace
+\textit{Social group}&                     &                     &                     &                     &                     \\
+\addlinespace
+Private $\times$ Dalit&        24.8\sym{***}&        22.8\sym{***}&        20.2\sym{**} &        17.7\sym{**} &         2.4         \\
+            &       (7.5)         &       (7.3)         &       (8.0)         &       (7.4)         &       (3.0)         \\
+\addlinespace
+Private $\times$ Muslim&         7.6         &         7.7         &         8.2         &        10.4         &        -2.2         \\
+            &       (7.4)         &       (7.1)         &       (8.3)         &       (7.9)         &       (2.8)         \\
+\addlinespace
+Private $\times$ OBC&         7.2         &         6.8         &         2.8         &         2.6         &         0.1         \\
+            &       (5.8)         &       (5.7)         &       (6.4)         &       (6.0)         &       (2.3)         \\
+\addlinespace
+Private $\times$ Adivasi&        23.9         &        19.5         &        23.0         &        28.1         &        -5.0         \\
+            &      (22.1)         &      (21.0)         &      (22.0)         &      (21.4)         &       (5.6)         \\
+\midrule
+Maternal and birth controls&          No         &         Yes         &         Yes         &         Yes         &         Yes         \\
+PSU fixed effects&          No         &          No         &         Yes         &         Yes         &         Yes         \\
+Observations&      74,335         &      74,335         &      74,227         &      74,227         &      74,227         \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize Standard errors in parentheses}\\
+\multicolumn{6}{l}{\footnotesize \sym{*} \(p<0.10\), \sym{**} \(p<0.05\), \sym{***} \(p<0.01\)}\\
+\end{tabular}
+}

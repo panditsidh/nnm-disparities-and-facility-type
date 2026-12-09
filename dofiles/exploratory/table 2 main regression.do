@@ -76,10 +76,9 @@ gen byte eag = inlist(state, ///
     120, /// Odisha
     121, /// Chhattisgarh
     122)   // Madhya Pradesh
+	
 
-keep if eag==1
-
-
+local outpath "tables/table 2 main regression.tex"
 *------------------------------------------------------------*
 * SAMPLE
 *------------------------------------------------------------*
@@ -89,6 +88,8 @@ keep if rural==1
 
 * Public/private facility births only
 keep if public==1 | private==1
+
+
 
 * Main five social groups only
 keep if inlist(group,1,2,3,4,5)
@@ -420,7 +421,7 @@ EXPORT LATEX TABLE
 ********************************************************************/
 
 esttab m1 m2 m3 m4 m5 using ///
-    "tables/table 2 main regression.tex", ///
+    "`outpath'", ///
     replace ///
     booktabs ///
     b(1) se(1) ///

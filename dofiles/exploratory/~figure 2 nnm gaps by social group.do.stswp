@@ -13,25 +13,25 @@ use "$dataset", clear
 
 keep if inlist(round,4,5)
 keep if rural==1
-// keep if up_bihar==1
+keep if up_bihar==1
 
 
-gen eag = inlist(state, ///
-    104, /// Uttarakhand
-    107, /// Rajasthan
-    108, /// Uttar Pradesh
-    109, /// Bihar
-    119, /// Jharkhand
-    120, /// Odisha
-    121, /// Chhattisgarh
-    122)   // Madhya Pradesh
-
-label define eag_lbl ///
-    0 "Non-EAG" ///
-    1 "EAG"
-
-label values eag eag_lbl
-label variable eag "EAG state"
+// gen eag = inlist(state, ///
+//     104, /// Uttarakhand
+//     107, /// Rajasthan
+//     108, /// Uttar Pradesh
+//     109, /// Bihar
+//     119, /// Jharkhand
+//     120, /// Odisha
+//     121, /// Chhattisgarh
+//     122)   // Madhya Pradesh
+//
+// label define eag_lbl ///
+//     0 "Non-EAG" ///
+//     1 "EAG"
+//
+// label values eag eag_lbl
+// label variable eag "EAG state"
 
 // keep if eag==1
 
