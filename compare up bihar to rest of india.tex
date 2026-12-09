@@ -1,0 +1,214 @@
+
+\documentclass[12pt]{article}
+
+%===========================================================
+% PACKAGES
+%===========================================================
+
+\usepackage{graphicx}
+\graphicspath{{./figures/}}
+
+\usepackage{caption}
+\usepackage[font=scriptsize]{subcaption}
+\captionsetup[figure]{labelsep=none}
+\captionsetup[table]{labelsep=none}
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{adjustbox}
+\usepackage{threeparttable}
+\usepackage[margin=1in]{geometry}
+
+\floatstyle{plaintop}
+\restylefloat{table}
+
+
+%======================================wo=====================
+% DOCUMENT
+%===========================================================
+
+\begin{document}
+
+
+%=====================================================================
+% FIGURE 1
+%=====================================================================
+
+
+
+\begin{figure}[H]
+    \centering
+
+    \includegraphics[
+        width=0.9\textwidth
+    ]{figures/figure 1 nnm by wealth up bihar.pdf}
+
+    \caption{
+        : In UP and Bihar, the private facility neonatal mortality disadvantage for rural births narrows towards the richer side of the wealth distribution.
+    }
+    \label{fig:fig1}
+
+    \vspace{0.4em}
+
+
+
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+
+    \includegraphics[
+        width=0.9\textwidth
+    ]{figures/figure 1 nnm by wealth not up bihar.pdf}
+
+    \caption{
+        : In states besides UP and Bihar, the pattern si not as clear. 
+    }
+    \label{fig:fig1}
+
+    \vspace{0.4em}
+
+
+\end{figure}
+
+
+\clearpage
+
+
+%=====================================================================
+% FIGURE 2
+%=====================================================================
+
+
+\begin{figure}[H]
+    \centering
+
+    \includegraphics[
+        width=.9\textwidth
+    ]{figures/figure 2 nnm gaps by social group up bihar.pdf}
+
+    \caption{
+        : In UP and Bihar, the private facility neonatal mortality disadvantage for rural births is largest among births to oppressed social groups.
+    }
+    \label{fig:fig2}
+
+    \vspace{0.4em}
+
+
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+
+    \includegraphics[
+        width=.9\textwidth
+    ]{figures/figure 2 nnm gaps by social group not up bihar.pdf}
+
+    \caption{
+        : In states besides UP and Bihar, the pattern is less clear.
+    }
+    \label{fig:fig2}
+
+    \vspace{0.4em}
+
+
+\end{figure}
+
+
+\clearpage
+
+
+
+
+
+%=====================================================================
+% TABLE 1
+%=====================================================================
+
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{9pt}
+
+\begin{table}[H]
+    \centering
+
+    \caption{
+        : In UP and Bihar, the private facility neonatal mortality disadvantage is larger among Dalit births and poorer wealth quintiles even after controlling for observable risk factors and local fixed effects
+    }
+    \label{tab:private_public_characteristics}
+
+    \vspace{0.4em}
+
+    \begin{threeparttable}
+
+        \begin{adjustbox}{max width=\linewidth}
+            \scriptsize
+            \input{tables/table 2 main regression up bihar.tex}
+        \end{adjustbox}
+
+        \vspace{0.5em}
+
+        \begin{minipage}{0.92\linewidth}
+            \scriptsize
+            \textit{Notes:}
+            Data is rural births in the NFHS-4 and NFHS-5. Maternal and birth controls include prior neonatal death, projected mother's underweight at the time of starting the pregnancy, male child, mother's age under 20 at time of birth, birth of multiples, birth order, and mother's literacy. Standard errors are clustered at the primary sampling unit level. 
+        \end{minipage}
+
+    \end{threeparttable}
+
+\end{table}
+
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1}
+
+
+%=====================================================================
+% TABLE 1
+%=====================================================================
+
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{9pt}
+
+\begin{table}[H]
+    \centering
+
+    \caption{
+        : The private facility neonatal mortality disadvantage is larger among Dalits and poorer wealth quintiles even after controlling for observable risk factors and local fixed effects
+    }
+    \label{tab:private_public_characteristics}
+
+    \vspace{0.4em}
+
+    \begin{threeparttable}
+
+        \begin{adjustbox}{max width=\linewidth}
+            \scriptsize
+            \input{tables/table 2 main regression not up bihar.tex}
+        \end{adjustbox}
+
+        \vspace{0.5em}
+
+        \begin{minipage}{0.92\linewidth}
+            \scriptsize
+            \textit{Notes:}
+            Data is rural births in the NFHS-4 and NFHS-5. Maternal and birth controls include prior neonatal death, projected mother's underweight at the time of starting the pregnancy, male child, mother's age under 20 at time of birth, birth of multiples, birth order, and mother's literacy. Standard errors are clustered at the primary sampling unit level. 
+        \end{minipage}
+
+    \end{threeparttable}
+
+\end{table}
+
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1}
+
+
+
+
+
+\end{document}
