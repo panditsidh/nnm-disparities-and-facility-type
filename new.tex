@@ -237,5 +237,69 @@
 \clearpage
 
 
+%=====================================================================
+% APPENDIX TABLE 1
+%=====================================================================
+
+
+\begin{landscape}
+    
+
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{9pt}
+
+\begin{table}[H]
+    \centering
+
+    \caption{
+        : The private facility neonatal mortality disadvantage is larger among Dalits and poorer wealth quintiles even after controlling for observable risk factors and local fixed effects
+    }
+    \label{tab:private_public_characteristics}
+
+    \vspace{0.4em}
+
+    \begin{threeparttable}
+
+        \begin{adjustbox}{max width=\linewidth}
+            \scriptsize
+            \input{tables/paired sample attenuation.tex}
+        \end{adjustbox}
+
+        \vspace{0.5em}
+
+        \begin{minipage}{0.92\linewidth}
+            \scriptsize
+            \textit{Notes:}
+            With the exception of those under the ``General'' subheader,
+            entries report differences between private and public facility
+            births (private minus public) within each social group and region.
+            Estimates are obtained from regressions of each characteristic on
+            indicators for social group, private facility birth, and their
+            interactions, estimated separately by region.
+
+            Binary characteristics are reported in percentage points; other
+            variables are reported in their original units.
+
+            * $p<0.10$, ** $p<0.05$, *** $p<0.01$ indicate whether the
+            private--public difference within a social group is statistically
+            different from zero.
+
+            $\dagger$ indicates that the private--public difference for that
+            social group is statistically different from the corresponding
+            difference among forward Hindu births at $p<0.05$.
+
+            The sample consists of rural public and private facility births
+            in NFHS-4 and NFHS-5 for which the variables used in the table
+            are observed.
+        \end{minipage}
+
+    \end{threeparttable}
+
+\end{table}
+
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1}
+
+\end{landscape}
 
 \end{document}
