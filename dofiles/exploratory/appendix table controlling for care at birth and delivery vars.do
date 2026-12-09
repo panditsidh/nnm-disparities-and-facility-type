@@ -724,18 +724,18 @@ esttab ///
     collabels(none) ///
     ///
     mgroups( ///
-        "Prolonged labor" ///
-        "C-section" ///
-        "Skin-to-skin" ///
-        "\shortstack{Early initiation\\of breastfeeding}" ///
-        "Prelacteal feeding" ///
-        "\shortstack{Postnatal check\\within 24 hours}", ///
-        pattern(1 0 1 0 1 0 1 0 1 0 1 0) ///
-        span ///
-        prefix(\multicolumn{@span}{c}{) ///
-        suffix(}) ///
-        erepeat(\cmidrule(lr){@span}) ///
-    ) ///
+    "Prolonged labor" ///
+    "C-section" ///
+    "Skin-to-skin" ///
+    "\shortstack{Early initiation\\of breastfeeding}" ///
+    "Prelacteal feeding" ///
+    "\parbox[c]{1.4cm}{\centering Postnatal check\\within 24 hours}", ///
+    pattern(1 0 1 0 1 0 1 0 1 0 1 0) ///
+    span ///
+    prefix(\multicolumn{@span}{c}{) ///
+    suffix(}) ///
+    erepeat(\cmidrule(lr){@span}) ///
+) ///
     ///
     stats( ///
         candidate ///
