@@ -348,7 +348,7 @@ twoway ///
         labsize(small) ///
     ) ///
     ///
-    title("Poorest - richest quintile") ///
+    title("Poorest — richest quintile") ///
     ///
     xtitle( ///
         "Difference in adverse selection into private facilities", ///
@@ -396,7 +396,7 @@ twoway ///
         labsize(small) ///
     ) ///
     ///
-    title("Dalit - high-caste Hindu") ///
+    title("Dalit — high-caste Hindu") ///
     ///
     xtitle( ///
         "Difference in adverse selection into private facilities", ///

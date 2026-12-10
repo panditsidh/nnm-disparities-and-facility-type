@@ -56,7 +56,7 @@ keep if inlist(round,4,5)
 keep if rural==1
 
 * UP and Bihar only
-keep if up
+keep if up_bihar==1
 * Public/private facility births only
 keep if public==1 | private==1
 
@@ -348,7 +348,7 @@ twoway ///
         labsize(small) ///
     ) ///
     ///
-    title("Poorest - richest quintile") ///
+    title("Poorest — richest quintile") ///
     ///
     xtitle( ///
         "Difference in adverse selection into private facilities", ///
@@ -396,7 +396,7 @@ twoway ///
         labsize(small) ///
     ) ///
     ///
-    title("Dalit - high-caste Hindu") ///
+    title("Dalit — high-caste Hindu") ///
     ///
     xtitle( ///
         "Difference in adverse selection into private facilities", ///
