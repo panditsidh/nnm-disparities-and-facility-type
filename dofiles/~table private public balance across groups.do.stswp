@@ -1,22 +1,3 @@
-/********************************************************************
-DESCRIPTIVE TABLE:
-RISK FACTORS, QUALITY OF CARE, AND DELIVERY COST
-
-Rural Uttar Pradesh and Bihar
-NFHS-4 and NFHS-5 pooled
-
-Columns:
-    SC Public
-    SC Private
-    OBC Public
-    OBC Private
-    General Public
-    General Private
-
-Cells:
-    Survey-weighted mean
-    [95% confidence interval]
-********************************************************************/
 
 clear all
 set more off

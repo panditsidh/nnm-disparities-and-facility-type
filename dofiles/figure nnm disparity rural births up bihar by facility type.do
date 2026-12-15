@@ -4,9 +4,6 @@ use "$dataset", clear
 
 svyset psu [pw = v005], strata(strata) vce(linearized) singleunit(centered)
 
-
-
-
 keep if up_bihar==1
 keep if inlist(s116, 1,3,4)
 
