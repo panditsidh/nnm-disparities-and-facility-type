@@ -19,7 +19,6 @@ keep if inlist(s116,1,3,4)
 VARIABLES
 ********************************************************************/
 
-gen mounder18 = moagebirth<=18
 
 
 svyset psu [pw=v005], ///
