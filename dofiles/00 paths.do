@@ -62,13 +62,17 @@ if "`c(username)'" == "dc42724" {
 
 	global nfhs5ir "C:\Users\dc42724\Dropbox\Data\NFHS\NFHS19\IAIR7DDT\IAIR7DFL.DTA"
 
-	global dataset "C:\Users\dc42724\Dropbox\K01\maternal-nutrition-social-group\data\prepared_dataset.dta"
+	global dataset "C:\Users\dc42724\Dropbox\K01\nnm-dispartities\data\dataset.dta"
 	
 	cd "C:\Users\dc42724\Documents\GitHub\maternal-nutrition-and-social-groups"
 	
 	global paths "C:\Users\dc42724\Documents\GitHub\maternal-nutrition-and-social-groups\dofiles\000_paths.do"
 	
 	global ihds2_ewomen "C:\Users\dc42724\Dropbox\Data\IHDS\2011 data\women\36151-0003-Data.dta"
+	
+	global nfhs3br "FILL"
+	global nfhs5br "C:\Users\dc42724\Dropbox\Data\NFHS\NFHS19\IABR7EDT\IABR7EFL.DTA"
+	global nfhs4br "C:\Users\dc42724\Dropbox\Data\NFHS\NFHS15\br\IABR71FL.DTA"
 }
 
 

@@ -10,6 +10,9 @@ replace nnm = 1000 if nnm == 0 & b7 == 0
 replace nnm=. if child_age_mo == 0
 replace nnm =. if child_age_mo>60
 
+gen nnm_3yrs = nnm
+replace nnm_3yrs = . if child_age_mo>36
+
 
 drop if missing(nnm)
 
@@ -195,32 +198,32 @@ gen nonEAG = !focus
 capture drop group
 gen group = .
 
-*-------------------------
-* NFHS-3
-* s118:
-* 1 = scheduled caste
-* 2 = scheduled tribe
-* 3 = other backward class
-*-------------------------
-
-replace group = 1 if v000 == "IA5" & s118 == 2                              // Adivasi
-replace group = 2 if v000 == "IA5" & s118 == 1                              // Dalit
-
-replace group = 6 if v000 == "IA5" ///
-    & inlist(v130, 3, 4, 6) ///
-    & group == .                                                            // Christian, Sikh, Jain
-
-replace group = 5 if v000 == "IA5" ///
-    & v130 == 2 ///
-    & group == .                                                            // Muslim, excluding Adivasi/Dalit
-
-replace group = 3 if v000 == "IA5" ///
-    & inlist(v130, 1, 4) ///
-    & s118 == 3                                                             // OBC Hindu or Sikh
-
-replace group = 4 if v000 == "IA5" ///
-    & v130 == 1 ///
-    & !inlist(s118,1,2,3)                                                         // Forward caste Hindu
+// *-------------------------
+// * NFHS-3
+// * s118:
+// * 1 = scheduled caste
+// * 2 = scheduled tribe
+// * 3 = other backward class
+// *-------------------------
+//
+// replace group = 1 if v000 == "IA5" & s118 == 2                              // Adivasi
+// replace group = 2 if v000 == "IA5" & s118 == 1                              // Dalit
+//
+// replace group = 6 if v000 == "IA5" ///
+//     & inlist(v130, 3, 4, 6) ///
+//     & group == .                                                            // Christian, Sikh, Jain
+//
+// replace group = 5 if v000 == "IA5" ///
+//     & v130 == 2 ///
+//     & group == .                                                            // Muslim, excluding Adivasi/Dalit
+//
+// replace group = 3 if v000 == "IA5" ///
+//     & inlist(v130, 1, 4) ///
+//     & s118 == 3                                                             // OBC Hindu or Sikh
+//
+// replace group = 4 if v000 == "IA5" ///
+//     & v130 == 1 ///
+//     & !inlist(s118,1,2,3)                                                         // Forward caste Hindu
 
 
 *-------------------------
@@ -319,6 +322,7 @@ gen bf24hr = v426 < 125 if !missing(v426)
 
 
 
+gen eibf_live = eibf if nnm==0
 
 
 * create variable for mother's projected BMI -----------------------------------
@@ -698,7 +702,7 @@ replace skin = 1 if m77==1
 replace skin = 0 if inlist(m77,0,2)
 label var skin "Skin-to-skin contact after birth"
 
-
+gen skin_live = skin if nnm==0
 
 
 
@@ -782,6 +786,24 @@ replace pnc_24h = 1 if inrange(m71,100,123)
 replace pnc_24h = . if m70==8 | m71==998
 
 label variable pnc_24h "Postnatal check within 24 hours"
+
+
+gen mounder18 = moagebirth<18
+
+
+label var mounder18      "Mother under 18"
+label var illiterate     "Mother illiterate"
+label var prior          "Prior neonatal death"
+label var multiple       "Multiple birth"
+label var breech         "Breech presentation"
+label var prolonged      "Prolonged labor"
+label var excessivebleed "Excessive bleeding"
+label var csection       "C-section"
+
+label var skin_live      "Skin-to-skin contact"
+label var eibf_live      "Breastfed within 1 hour"
+
+label var deliv_oop_cost "Delivery OOP cost"
 
 
 save "$dataset", replace

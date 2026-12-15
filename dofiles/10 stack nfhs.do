@@ -1,52 +1,49 @@
 do "$paths"
 
 
-********************************************
-* NFHS-3
-********************************************
-
-preserve
-
-
-
-import delimited "data/districtcrosswalk_1245.csv", clear
-keep state_nfhs5 name_nfhs5
-drop if missing(state_nfhs5) | missing(name_nfhs5)
-duplicates drop
-gen name_key = lower(trim(itrim(name_nfhs5)))
-tempfile canon
-save `canon', replace
-
-
-import delimited "data/state_merge_345.csv", clear
-
-* nfhs5_statename is the target label in that file
-gen name_key = lower(trim(itrim(nfhs5_statename)))
-
-
-merge m:1 name_key using `canon', keep(1 3) nogen
-
-* Now you have the correct canonical state_nfhs5 (100–134) for every row that matches.
-count if missing(state_nfhs5)
-list nfhs5_statename if missing(state_nfhs5)
-
-drop if missing(statecode_nfhs3)
-
-tempfile state_crosswalk
-
-save `state_crosswalk'
-
-restore
-
-use "$nfhs3br", clear
-
-rename v024 statecode_nfhs3
-merge m:1 statecode_nfhs3 using `state_crosswalk'
-
-gen round = 3
-
-tempfile nfhs3br
-save `nfhs3br'
+// ********************************************
+// * NFHS-3
+// ********************************************
+//
+// preserve
+//
+// import delimited "data/districtcrosswalk_1245.csv", clear
+// keep state_nfhs5 name_nfhs5
+// drop if missing(state_nfhs5) | missing(name_nfhs5)
+// duplicates drop
+// gen name_key = lower(trim(itrim(name_nfhs5)))
+// tempfile canon
+// save `canon', replace
+//
+// import delimited "data/state_merge_345.csv", clear
+//
+// * nfhs5_statename is the target label in that file
+// gen name_key = lower(trim(itrim(nfhs5_statename)))
+//
+//
+// merge m:1 name_key using `canon', keep(1 3) nogen
+//
+// * Now you have the correct canonical state_nfhs5 (100–134) for every row that matches.
+// count if missing(state_nfhs5)
+// list nfhs5_statename if missing(state_nfhs5)
+//
+// drop if missing(statecode_nfhs3)
+//
+// tempfile state_crosswalk
+//
+// save `state_crosswalk'
+//
+// restore
+//
+// use "$nfhs3br", clear
+//
+// rename v024 statecode_nfhs3
+// merge m:1 statecode_nfhs3 using `state_crosswalk'
+//
+// gen round = 3
+//
+// tempfile nfhs3br
+// save `nfhs3br'
 
 ********************************************
 * NFHS-4
@@ -121,7 +118,7 @@ merge m:1 statecode_nfhs5 using `state_crosswalk'
 gen round = 5
 
 
-append using `nfhs3br'
+// append using `nfhs3br'
 append using `nfhs4br'
 
 
