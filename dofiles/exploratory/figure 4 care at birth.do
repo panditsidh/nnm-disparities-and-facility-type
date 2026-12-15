@@ -397,7 +397,7 @@ forvalues i = 1/6 {
             2 "Richest quintile" ///
             4 "Dalit" ///
             5 "High-caste Hindu", ///
-            noticks labsize(small) ///
+            noticks labsize(vsmall) ///
         ) ///
         ylabel(`ylab`i'', angle(0)) ///
         xscale(range(.4 5.6)) ///

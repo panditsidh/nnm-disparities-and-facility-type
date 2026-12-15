@@ -75,7 +75,7 @@ gen byte eag = inlist(state, ///
     121, /// Chhattisgarh
     122)   // Madhya Pradesh
 
-keep if eag==1
+keep if up_bihar==1
 
 
 *------------------------------------------------------------*
