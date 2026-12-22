@@ -707,46 +707,139 @@ gen skin_live = skin if nnm==0
 
 
 
+*------------------------------------------------------------
+* Harmonize out-of-pocket delivery expenditure
+*
+* NFHS-4: 448A, 448B(a-d), 449
+* NFHS-5: 451, 452(a-d), 454
+*
+* Reported total is a fallback question administered when
+* all four non-transport components are zero or don't know.
+*
+* Use reported total when available; otherwise sum all five
+* expenditure components when all five are nonmissing.
+*------------------------------------------------------------
 
+foreach v in transport hospital tests medicines other total {
+    cap drop oop_`v'
+    gen double oop_`v' = .
+}
 
-* total OOP delivery cost
+* NFHS-4
+
+replace oop_transport = s448aa if round==4 & inrange(s448aa,0,99990)
+replace oop_hospital  = s448ba if round==4 & inrange(s448ba,0,99990)
+replace oop_tests     = s448bb if round==4 & inrange(s448bb,0,99990)
+replace oop_medicines = s448bc if round==4 & inrange(s448bc,0,99990)
+replace oop_other     = s448bd if round==4 & inrange(s448bd,0,99990)
+replace oop_total     = s449   if round==4 & inrange(s449,0,99990)
+
+* NFHS-5
+
+replace oop_transport = s451  if round==5 & inrange(s451,0,99995)
+replace oop_hospital  = s452a if round==5 & inrange(s452a,0,99995)
+replace oop_tests     = s452b if round==5 & inrange(s452b,0,99995)
+replace oop_medicines = s452c if round==5 & inrange(s452c,0,99995)
+replace oop_other     = s452d if round==5 & inrange(s452d,0,99995)
+replace oop_total     = s454  if round==5 & inrange(s454,0,99995)
+
+* Variable labels
+
+label var oop_transport "Delivery OOP: transportation, Rs"
+label var oop_hospital  "Delivery OOP: hospital stay, Rs"
+label var oop_tests     "Delivery OOP: tests, Rs"
+label var oop_medicines "Delivery OOP: medicines, Rs"
+label var oop_other     "Delivery OOP: other costs, Rs"
+label var oop_total     "Delivery OOP: reported fallback total, Rs"
 
 
 *------------------------------------------------------------
-* Harmonize out-of-pocket delivery cost
-*
-* NFHS-5: s454
-*   0       Did not pay
-*   1-99995 Cost in Rs
-*   99998   Don't know
-*
-* NFHS-4: s449
-*   0       Did not pay
-*   1-99990 Cost in Rs
-*   99998   Don't know
-*
-* Harmonized variable:
-*   deliv_oop_cost = total out-of-pocket delivery cost in Rs
+* Construct total delivery expenditure
 *------------------------------------------------------------
 
+cap drop oop_sum
+cap drop oop_source
 cap drop deliv_oop_cost_raw
 cap drop deliv_oop_cost
-* Raw harmonized delivery OOP cost
-gen deliv_oop_cost_raw = .
 
-replace deliv_oop_cost_raw = s449 if round == 4 & inrange(s449, 0, 99989)
-replace deliv_oop_cost_raw = s454 if round == 5 & inrange(s454, 0, 99994)
+* Sum is missing if any component is missing
+
+gen double oop_sum = oop_transport + oop_hospital + ///
+    oop_tests + oop_medicines + oop_other
+
+label var oop_sum "Delivery OOP: sum of five components, Rs"
+
+* Prioritize reported total when available
+
+gen double deliv_oop_cost_raw = oop_total
+
+replace deliv_oop_cost_raw = oop_sum ///
+    if missing(oop_total) & !missing(oop_sum)
 
 label var deliv_oop_cost_raw "Total out-of-pocket delivery cost, Rs, raw"
 
+* Identify source of expenditure estimate
 
-* Cleaned analytic version: drop values above round-specific p99
-gen deliv_oop_cost = deliv_oop_cost_raw
+gen byte oop_source = .
 
-replace deliv_oop_cost = . if round == 4 & deliv_oop_cost > 50000
-replace deliv_oop_cost = . if round == 5 & deliv_oop_cost > 60000
+replace oop_source = 1 if !missing(oop_total)
+replace oop_source = 2 if missing(oop_total) & !missing(oop_sum)
 
-label var deliv_oop_cost "Total out-of-pocket delivery cost, Rs, top 1% excluded"
+label define oop_source_lbl ///
+    1 "Reported fallback total" ///
+    2 "Sum of components", replace
+
+label values oop_source oop_source_lbl
+
+label var oop_source "Source of total delivery expenditure"
+
+
+*------------------------------------------------------------
+* Cleaned analytic version
+*
+* Recalculate round-specific 99th percentile using the
+* reconstructed expenditure distribution.
+*------------------------------------------------------------
+
+gen double deliv_oop_cost = deliv_oop_cost_raw
+
+foreach r in 4 5 {
+
+    quietly summarize deliv_oop_cost_raw [aw=v005] ///
+        if round==`r' & (public==1 | private==1), detail
+
+    local cutoff = r(p99)
+
+    di as text "NFHS-`r' expenditure p99: " ///
+        as result %12.0fc `cutoff'
+
+    replace deliv_oop_cost = . ///
+        if round==`r' & deliv_oop_cost_raw>`cutoff'
+
+}
+
+label var deliv_oop_cost ///
+    "Total out-of-pocket delivery cost, Rs, top 1% excluded"
+
+
+*------------------------------------------------------------
+* Diagnostics
+*------------------------------------------------------------
+
+tab round oop_source if public==1, missing
+tab round oop_source if private==1, missing
+
+bys round: sum deliv_oop_cost_raw deliv_oop_cost ///
+    if public==1, detail
+
+bys round: sum deliv_oop_cost_raw deliv_oop_cost ///
+    if private==1, detail
+
+bys round: tabstat deliv_oop_cost [aw=v005] ///
+    if public==1, by(s116) stat(n mean p25 p50 p75)
+
+bys round: tabstat deliv_oop_cost [aw=v005] ///
+    if private==1, by(s116) stat(n mean p25 p50 p75)
 
 ************************************ Weights ************************************
 
