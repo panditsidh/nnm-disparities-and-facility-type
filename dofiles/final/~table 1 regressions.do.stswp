@@ -253,20 +253,17 @@ gen double order = region*10 + contrast + .1*serow
 
 gen str120 rowlabel = ""
 
-replace rowlabel = "SC--GC gap in public" ///
+replace rowlabel = "\hspace{1em}SC--GC gap in public" ///
     if contrast==1 & serow==0
 
-replace rowlabel = "SC--GC gap in private" ///
+replace rowlabel = "\hspace{1em}SC--GC gap in private" ///
     if contrast==2 & serow==0
 
-replace rowlabel = "Excess disparity in private facilities" ///
+replace rowlabel = "\hspace{1em}Excess disparity in private facilities" ///
     if contrast==3 & serow==0
 
-replace rowlabel = "Observations" ///
+replace rowlabel = "\hspace{1em}Observations" ///
     if contrast==4
-
-
-* Standard error rows have no row labels
 
 replace rowlabel = "" if serow==1
 
@@ -302,18 +299,37 @@ foreach v of varlist value1-value4 {
 
 
 *------------------------------------------------------------
-* Add blank row before each panel header
+* Add spacing rows after coefficient-SE pairs
 *------------------------------------------------------------
 
-expand 2 if panelheader, gen(blankrow)
+expand 2 if serow==1, gen(spacerow)
 
-replace order = order-.5 if blankrow
+replace order = order+.1 if spacerow
 
-replace rowlabel = "" if blankrow
+replace rowlabel = "" if spacerow
 
 foreach v of varlist value1-value4 {
 
-    replace `v' = "" if blankrow
+    replace `v' = "" if spacerow
+
+}
+
+
+*------------------------------------------------------------
+* Add spacing between panels
+*
+* No full blank row before Panel A
+*------------------------------------------------------------
+
+expand 2 if inlist(order,20,30), gen(panelspace)
+
+replace order = order-.5 if panelspace
+
+replace rowlabel = "" if panelspace
+
+foreach v of varlist value1-value4 {
+
+    replace `v' = "" if panelspace
 
 }
 
@@ -323,6 +339,65 @@ foreach v of varlist value1-value4 {
 *------------------------------------------------------------
 
 sort order
+
+
+*------------------------------------------------------------
+* Customize LaTeX row endings
+*------------------------------------------------------------
+
+* Default row ending
+
+gen str80 rowend = "\\"
+
+
+* Tighten spacing between coefficient and standard error
+
+replace rowend = "\\[-2pt]" ///
+    if serow==0 & inrange(contrast,1,3) ///
+    & spacerow==0 & panelspace==0
+
+
+* Convert spacer rows into controlled vertical gaps
+*
+* multicolumn occupies all five columns.
+* Negative adjustment removes the normal row height,
+* leaving a small gap between coefficient-SE pairs.
+
+replace rowlabel = "\multicolumn{5}{c}{}" ///
+    if spacerow==1 | panelspace==1
+
+
+*------------------------------------------------------------
+* Prepare spacing commands
+*------------------------------------------------------------
+
+* Spacing after coefficient-SE pairs
+
+replace rowend = "\\ \addlinespace[4pt]" ///
+    if serow==1 & spacerow==0 & panelspace==0
+
+
+* Larger spacing after observations in Panels A and B
+
+replace rowend = "\\ \addlinespace[8pt]" ///
+    if contrast==4 & inlist(region,1,2) ///
+    & spacerow==0 & panelspace==0
+
+
+* Remove temporary spacing rows:
+* spacing is handled directly by LaTeX row endings
+
+drop if spacerow==1 | panelspace==1
+
+
+* Append customized row ending to final column
+
+replace value4 = value4 + " " + rowend
+
+
+*------------------------------------------------------------
+* Final table
+*------------------------------------------------------------
 
 keep rowlabel value1-value4
 
@@ -340,18 +415,23 @@ do "$paths"
 listtex rowlabel value1 value2 value3 value4
     using "tables/nnm sc gc disparities by region.tex",
     replace
-    rstyle(tabular)
+    delimiter(" & ")
+    end("")
     head(
+        "\begingroup"
+        "\renewcommand{\arraystretch}{0.90}"
         "\begin{tabular}{lcccc}"
         "\toprule"
         " & (1) & (2) & (3) & (4) \\"
         " & Unadjusted & + Risk factor & + Wealth & + PSU fixed \\"
         " &            & controls      & controls & effects \\"
         "\midrule"
+        "\addlinespace[3pt]"
     )
     foot(
         "\bottomrule"
         "\end{tabular}"
+        "\endgroup"
     )
 ;
 

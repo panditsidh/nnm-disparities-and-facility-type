@@ -431,7 +431,7 @@ twoway
         size(small)
         justification(center)
         alignment(bottom)
-        margin(t=55))
+        margin(t=53))
 
 
     /* Legend */
