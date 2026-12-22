@@ -39,15 +39,7 @@
 \floatstyle{plaintop}
 \restylefloat{table}
 
-\title{\large \textbf{Disparities in Neonatal Mortality among Indian Social Groups: The Role of Private versus Public Facility Birth}}
 
-\author[1]{Siddhant Pandit}
-\author[2]{Nathan Franz}
-\author[1,3]{Diane Coffey}
-
-\affil[1]{Population Research Center, The University of Texas at Austin}
-\affil[2]{Population Studies Center, University of Michigan}
-\affil[3]{Department of Sociology, The University of Texas at Austin}
 
 \renewcommand\Affilfont{\small}
 \renewcommand\Authfont{\normalsize}
@@ -59,7 +51,6 @@
 \doublespacing
 \setlength{\parskip}{0pt}
 
-\maketitle
 
 
 
@@ -71,11 +62,6 @@
 
 
 
-\section{Results}
-
-Figure \ref{fig:fig1} depicts overall neonatal mortality disparities across social groups in rural India. In both Uttar Pradesh and Bihar and in the rest of India, neonatal mortality among births to Dalit mothers is about 8 deaths per 1,000 higher than among births to Forward Hindu mothers. Outside Uttar Pradesh and Bihar, Adivasi and Dalit births also have the highest neonatal mortality rates, with both groups experiencing substantially higher mortality than OBC, Muslim, and forward Hindu births.
-
- 
 
 %=====================================================================
 % FIGURE 1
@@ -131,7 +117,7 @@ Figure \ref{fig:fig1} depicts overall neonatal mortality disparities across soci
     ]{figures/sc general differences risk care public private.png}
 
     \caption{
-        : Risk factors differ similarly between Scheduled Caste and General Caste births in both private and public facilities.
+        : Risk factors differ similarly between Scheduled Caste and General Caste births in both private and public facilities. (sample nfhs-4 and nfhs-5 all births)
     }
     \label{fig:fig2}
 
@@ -144,9 +130,30 @@ Figure \ref{fig:fig1} depicts overall neonatal mortality disparities across soci
 \end{figure}
 
 
-\begin{landscape}
+\begin{figure}[H]
+    \centering
 
-\renewcommand{\arraystretch}{1.2}
+    \includegraphics[
+        width=\textwidth
+    ]{figures/private nnm and oop distribution.png}
+
+    \caption{
+        : Distribution of out-of-pocket expenditure is similar among private facility births for Scheduled Caste and General Caste, but NNM is higher at almost every level of out-of-pocket expenditure. 
+    }
+    \label{fig:fig2}
+
+    \vspace{0.4em}
+
+    \begin{minipage}{0.96\textwidth}
+        \scriptsize
+        \textit{Notes:}
+    \end{minipage}
+\end{figure}
+
+
+
+
+\renewcommand{\arraystretch}{1.5}
 \setlength{\tabcolsep}{9pt}
 
 \begin{table}[H]
@@ -171,64 +178,38 @@ Figure \ref{fig:fig1} depicts overall neonatal mortality disparities across soci
 
     \vspace{0.5em}
 
-    \begin{minipage}{0.92\linewidth}
-        \scriptsize
-        \textit{Notes:}
-        With the exception of those under the "General" subheader, entries report differences between private and public facility births (private minus public) within each social group and region. Estimates are obtained from regressions of each characteristic on indicators for social group, private facility birth, and their interactions, estimated separately by region. 
-        Binary characteristics are reported in percentage points, other variables are reported in their original units. 
-        * $p<0.10$, ** $p<0.05$, *** $p<0.01$ indicate whether the private--public difference within a social group is statistically different from zero. 
-        $\dagger$ indicates that the private--public difference for that social group is statistically different from the corresponding difference among forward Hindu births at $p<0.05$. The sample consists of rural public and private facility births in NFHS-4 and NFHS-5 for which the variables used in the table are observed. Projected maternal underweight is constructed following \citet{coffey2025excess}.
-    \end{minipage}
+\begin{minipage}{0.92\linewidth}
+    \scriptsize
+    \textit{Notes:} Each column within each panel reports estimates
+    from a weighted regression on the sample of Scheduled Caste and General Caste births in NFHS-4 and NFHS-5:
+    \[
+        NNM_i = \alpha + \beta_1 SC_i + \beta_2 Private_i
+        + \beta_3 (SC_i \times Private_i)
+        + \X_i'\gamma + \varepsilon_i,
+    \]
+    where $NNM_i$ is an indicator for neonatal death multiplied by
+    1,000, $SC_i$ indicates Scheduled Caste, and
+    $Private_i$ indicates birth in a private facility. General Caste births in public facilities are the reference category.
+    The first row of each panel reports $\beta_1$, the SC--GC gap
+    in public facilities; the second reports $\beta_1+\beta_3$,
+    the gap in private facilities; and the third
+    reports $\beta_3$, the excess caste disparity in private
+    relative to public facilities.
 
-\end{table}
-
-\setlength{\tabcolsep}{6pt}
-\renewcommand{\arraystretch}{1}
-
-\end{landscape}
-
-
-\begin{landscape}
-    
-\renewcommand{\arraystretch}{0.7}
-\setlength{\tabcolsep}{12pt}
-
-
-\begin{table}[H]
-    \centering
-    \caption{
-        : The larger private–public gap in neonatal mortality for disadvantaged social groups in Uttar Pradesh and Bihar is not accounted for by observed birth characteristics or local area difference
-    }
-    \label{tab:nnm_interactions}
-
-    \vspace{0.4em}
-
-    \begin{threeparttable}
-
-        \begin{adjustbox}{max width=\textwidth}
-        \scriptsize
-            \input{tables/table2 group private interactions UP Bihar and other states NFHS4,5.tex}
-        \end{adjustbox}
-
-\begin{minipage}{0.92\textwidth}
-\scriptsize
-\vspace{0.5em}
-\textit{Notes:}
-Each column reports a regression of neonatal mortality on social group, private facility birth, and their interaction. Forward Hindu births are the omitted social group and public facility births are the omitted facility type. Controls include prior neonatal death, projected maternal prepregnancy underweight, child sex, maternal age under 20, multiple birth, birth order, vaginal birth, breech presentation, prolonged labor, excessive bleeding, maternal illiteracy, and household wealth quintile. All specifications include survey round fixed effects. 
-
-The sample consists of rural public and private facility births in NFHS-4 and NFHS-5 for which the pregnancy and delivery characteristics used in the analysis are observed. Regressions use NFHS sampling weights, and standard errors are clustered at the primary sampling unit level. * $p<0.10$, ** $p<0.05$, *** $p<0.01$.
+    Column (1) is the regression with additional controls. Column (2) controls
+    for maternal illiteracy, maternal age below 20 years, prior
+    neonatal death, first birth, birth order of four or higher,
+    multiple birth, sex of the newborn, breech presentation,
+    prolonged labor, and excessive bleeding.
+    Column (3) additionally controls for household wealth, measured using the standardized first principal component of household asset ownership and housing characteristics. Column (4) additionally includes primary sampling unit (PSU) fixed effects. Estimates are weighted using NFHS sampling weights. Standard errors clustered at the PSU level are reported in parentheses. $^{*}p<0.10$, $^{**}p<0.05$,
+    $^{***}p<0.01$.
 \end{minipage}
 
-    \end{threeparttable}
 \end{table}
 
 \setlength{\tabcolsep}{6pt}
 \renewcommand{\arraystretch}{1}
 
-
-\end{landscape}
-
-\
 
 
 \bibliographystyle{apalike}
