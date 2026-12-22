@@ -418,21 +418,18 @@ listtex rowlabel value1 value2 value3 value4
     delimiter(" & ")
     end("")
     head(
-        "\begingroup"
-        "\renewcommand{\arraystretch}{0.90}"
-        "\begin{tabular}{lcccc}"
-        "\toprule"
-        " & (1) & (2) & (3) & (4) \\"
-        " & Unadjusted & + Risk factor & + Wealth & + PSU fixed \\"
-        " &            & controls      & controls & effects \\"
-        "\midrule"
-        "\addlinespace[3pt]"
-    )
-    foot(
-        "\bottomrule"
-        "\end{tabular}"
-        "\endgroup"
-    )
+    "\begin{tabular}{lcccc}"
+    "\toprule"
+    " & (1) & (2) & (3) & (4) \\"
+    " & Unadjusted & + Risk factor & + Wealth & + PSU fixed \\"
+    " &            & controls      & controls & effects \\"
+    "\midrule"
+    "\addlinespace[3pt]"
+	)
+	foot(
+		"\bottomrule"
+		"\end{tabular}"
+	)
 ;
 
 #delimit cr
